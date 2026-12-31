@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gửi vợ iuu ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Baloo 2',sans-serif;color:#8a2752;
+  background:radial-gradient(#fff 2px,transparent 3px) 0 0/34px 34px,linear-gradient(120deg,#ffc2da,#ffe3ee 50%,#ffb3d1)}
+.screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:14px}
+.screen.on{display:flex}
+.card{display:flex;width:min(900px,100%);height:min(460px,100%);background:#fff8fb;border:4px solid #fff;border-radius:32px;box-shadow:0 18px 50px #d6468055;overflow:hidden}
+.side{flex:0 0 38%;background:#ff8fbc;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
+.main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:20px 26px;text-align:center;overflow-y:auto}
+h1,h2{font-family:'Dancing Script',cursive;line-height:1.25}
+h1{font-size:clamp(28px,4vw,42px)}
+h2{font-size:clamp(24px,3.4vw,36px);color:#e0447f}
+.big{font-size:clamp(54px,9vw,96px);line-height:1}
+input{width:min(280px,100%);font:inherit;font-size:20px;text-align:center;padding:10px;border:3px solid #ffb3d1;border-radius:99px;outline:none;color:inherit;background:#fff}
+input:focus{border-color:#e0447f}
+button{font:700 17px 'Baloo 2',sans-serif;color:#fff;background:#e0447f;border:0;border-radius:99px;padding:10px 26px;cursor:pointer;box-shadow:0 4px 0 #b52c62}
+button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible{outline:3px solid #8a2752;outline-offset:3px}
+#err{min-height:26px;color:#c2185b;font-weight:700}
+.photo{width:min(190px,80%);aspect-ratio:1;border-radius:50%;border:6px solid #fff;background:#ffd3e4;display:grid;place-items:center;font-size:64px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+#letter .main{justify-content:flex-start}
+#msg{font-size:clamp(16px,2vw,19px);line-height:1.7;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%}
+figure{aspect-ratio:3/4;background:#ffd3e4;border:6px solid #fff;border-radius:14px;box-shadow:0 6px 16px #d6468055;overflow:hidden;display:grid;place-items:center;font-size:40px}
+figure img{width:100%;height:100%;object-fit:cover;min-height:0;min-width:0}
+#album.on figure{animation:pop .6s both}
+figure:nth-child(1){rotate:-4deg}figure:nth-child(2){rotate:3deg}figure:nth-child(3){rotate:-2deg}figure:nth-child(4){rotate:4deg}
+#album.on figure:nth-child(2){animation-delay:.3s}#album.on figure:nth-child(3){animation-delay:.6s}#album.on figure:nth-child(4){animation-delay:.9s}
+@keyframes pop{from{opacity:0;transform:scale(.3) translateY(60px)}}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.fly{position:fixed;bottom:-40px;pointer-events:none;animation:up linear forwards;z-index:9}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+/* Điện thoại cầm dọc: xoay thiệp thành khổ ngang */
+@media (orientation:portrait) and (max-width:700px){
+  #letter.on,#gift.on,#album.on{inset:auto;top:50%;left:50%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}
+  #gate .card{flex-direction:column;height:auto;max-height:100%}
+  #gate .side{flex:0 0 auto}
+  #gate .big{font-size:48px}
+}
+@media (prefers-reduced-motion:reduce){.fly{display:none}}
+</style>
+</head>
+<body>
+
+<section class="screen on" id="gate">
+  <div class="card">
+    <div class="side"><div class="big">🎀</div><h1>Chờ một chút nhé ♡</h1></div>
+    <div class="main">
+      <h2>Ngày Mình Quen Nhau</h2>
+      <p>là ngày nào nhỉ?</p>
+      <input id="ans" placeholder="Ví dụ: ngày/tháng" autocomplete="off">
+      <div id="err" role="alert"></div>
+      <button id="open">Mở bất ngờ ♡</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="gift">
+  <div class="card">
+    <div class="side"><div class="big">💗</div></div>
+    <div class="main">
+      <h2>Một bí mật nho nhỏ đang chờ cậu ✧</h2>
+      <button id="box" style="font-size:60px;padding:14px 34px" aria-label="Mở quà">🎁</button>
+      <p>Chạm vào hộp quà nha</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="album">
+  <div class="card">
+    <div class="main">
+      <h2>Kỷ niệm của tụi mình ♡</h2>
+      <!-- Đổi ảnh: đặt tên anh1.jpg ... anh4.jpg cạnh file này -->
+      <div class="grid">
+        <figure><img src="anh1.jpg" alt="Ảnh 1"></figure>
+        <figure><img src="anh2.jpg" alt="Ảnh 2"></figure>
+        <figure><img src="anh3.jpg" alt="Ảnh 3"></figure>
+        <figure><img src="anh4.jpg" alt="Ảnh 4"></figure>
+      </div>
+      <button id="next">Đọc lời nhắn 💌</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="letter">
+  <div class="card">
+    <div class="side">
+      <!-- Đặt ảnh tên avatar.jpg cạnh file này -->
+      <div class="photo"><img src="avatar.jpg" alt="Ảnh của vợ" onerror="this.parentNode.textContent='💞'"></div>
+      <h1>Happy New Year!</h1>
+    </div>
+    <div class="main">
+      <h2>Gửi vợ của anh ♡</h2>
+      <p id="msg">Hé lô sư huynh 1 năm rồi weo Anh với em đã quen nhau từ năm này sang năm khác đóoo🫪 tụiii mình thật sự hỉu nhauu quá hé kkk thật raa thì qua 1 năm mớii emm mong mọi thứ sẽ dễ dàng thế giới sẽ nhẹ nhàng với chị hơnn ,ngàyy càn xinhh đẹp hơnn lúc chước lun đẹp s1the gioiii 😍😍 vàaa chị sẽe hphucc bên người thân gia đìnhh bàn bèee roii giaqui-))))) Happy new year vợ😏</p>
+      <div class="row">
+        <button id="boom">🎉 Thêm pháo hoa</button>
+        <button id="music">🎵 Tắt nhạc</button>
+        <button id="again">🔄 Xem lại</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const show = id => document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+
+function check(){
+  // Chấp nhận 1602, 16/02, 16/2, 16-02, 16.02
+  if (/^16[\/\-.]?0?2$/.test($('ans').value.replace(/\s/g,''))) {
+    $('err').textContent = ''; $('ans').blur(); show('gift'); play();
+  } else $('err').textContent = 'Sai rồi nè! Thử lại nhé ♡';
+}
+$('open').onclick = check;
+$('ans').onkeydown = e => { if (e.key === 'Enter') check(); };
+$('box').onclick = () => { show('album'); burst(); };
+$('next').onclick = () => { show('letter'); burst(); };
+document.querySelectorAll('figure img').forEach(i => {
+  const miss = () => i.parentNode.textContent = '📷';
+  i.onerror = miss;
+  if (i.complete && !i.naturalWidth) miss();
+});
+$('boom').onclick = burst;
+$('again').onclick = () => { stop(); song.currentTime = 0; $('ans').value = ''; show('gate'); };
+
+function burst(){
+  const icons = ['💗','🌸','✨','🎀','💕'];
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('span');
+    s.className = 'fly';
+    s.textContent = icons[i % icons.length];
+    s.style.cssText = `left:${Math.random()*100}vw;font-size:${16+Math.random()*26}px;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()}s`;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 7500);
+  }
+}
+
+// Nhạc nền: đặt file nhac.mp3 cạnh file này
+const song = new Audio('nhac.mp3');
+song.loop = true;
+function play(){
+  song.play().then(() => $('music').textContent = '🎵 Tắt nhạc')
+    .catch(() => $('music').textContent = '🎵 Bật nhạc');
+}
+function stop(){ song.pause(); $('music').textContent = '🎵 Bật nhạc'; }
+$('music').onclick = () => song.paused ? play() : stop();
+</script>
+</body>
+</html>
